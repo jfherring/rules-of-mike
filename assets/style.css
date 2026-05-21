@@ -1,0 +1,255 @@
+:root {
+    --background-color: #202124;
+    --foreground-color: #2d2e30;
+    --text-color: #e8eaed;
+    --highlight-color: #41331c;
+    --scsu-red: #c20430;
+}
+
+body {
+    background-color: var(--background-color);
+    margin: 0px;
+}
+
+
+/* header style here */
+
+header {
+    background-color: var(--scsu-red);
+    height: 3.6em;
+    margin-bottom: 10px;
+    position: relative;
+    width: 100%;
+    z-index: 3;
+}
+
+header ul {
+    list-style: none;
+    margin: 0;
+    overflow: hidden;
+    padding: 0;
+}
+
+header li a {
+    /* border-right: 1px solid black; */
+    color: var(--text-color);
+    display: block;
+    padding: 20px 20px;
+    text-decoration: none;
+}
+
+header li a:hover,
+header .menu-button:hover {
+    background-color: #ac092f;
+}
+
+header li a.active {
+    background-color: #e91547;
+}
+
+#title {
+    color: var(--text-color);
+    display: block;
+    float: left;
+    font-size: 2em;
+    padding: 10px 20px;
+    text-decoration: none;
+}
+
+
+/* menu style here */
+
+header .menu {
+    background-color: var(--scsu-red);
+    clear: both;
+    max-height: 0;
+    transition: max-height .3s ease-out;
+}
+
+
+/* menu-icon style here */
+
+header .menu-icon {
+    cursor: pointer;
+    /* display: inline-block; */
+    float: right;
+    padding: 25px 20px;
+    position: relative;
+    user-select: none;
+}
+
+header .menu-icon .navicon {
+    background: var(--text-color);
+    display: block;
+    height: 2px;
+    position: relative;
+    transition: background .3s ease-out;
+    width: 20px;
+}
+
+header .menu-icon .navicon:before,
+header .menu-icon .navicon:after {
+    background: var(--text-color);
+    content: '';
+    display: block;
+    height: 100%;
+    position: absolute;
+    transition: all .3s ease-out;
+    width: 100%;
+}
+
+header .menu-icon .navicon:before {
+    top: 5px;
+}
+
+header .menu-icon .navicon:after {
+    top: -5px;
+}
+
+
+/* menu-button style here */
+
+header .menu-button {
+    display: none;
+}
+
+header .menu-button:checked~.menu {
+    max-height: 240px;
+}
+
+header .menu-button:checked~.menu-icon .navicon {
+    background: transparent;
+}
+
+header .menu-button:checked~.menu-icon .navicon:before {
+    transform: rotate(-45deg);
+}
+
+header .menu-button:checked~.menu-icon .navicon:after {
+    transform: rotate(45deg);
+}
+
+header .menu-button:checked~.menu-icon:not(.steps) .navicon:before,
+header .menu-button:checked~.menu-icon:not(.steps) .navicon:after {
+    top: 0;
+}
+
+@media (min-width: 600px) {
+    header li {
+        float: left;
+    }
+    header li a {
+        padding: 20px 30px;
+    }
+    header .menu {
+        clear: none;
+        float: right;
+        max-height: none;
+    }
+    header .menu-icon {
+        display: none;
+    }
+    .row {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 800px) {
+    .row {
+        flex-direction: column;
+    }
+}
+
+
+/* page elements */
+
+main {
+    margin: 15px;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 100%;
+    flex: 1;
+}
+
+.columnFull {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 100%;
+}
+
+.column,
+.columnFull {
+    background-color: var(--background-color);
+    margin: 10px;
+}
+
+.column,
+.columnFull,
+.column a,
+.columnFull a {
+    color: var(--scsu-red);
+}
+
+.column>h2,
+.columnFull>h2 {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.column>h6,
+.columnFull>h6 {
+    margin-top: 5px;
+}
+
+.contentBlock {
+    background-color: var(--foreground-color);
+    border: 2px var(--text-color) solid;
+    border-radius: 20px;
+    padding: 10px;
+    margin: 0px;
+}
+
+.contentBlock,
+.contentBlock a {
+    color: var(--text-color);
+}
+
+.contentBlock:hover {
+    background-color: var(--highlight-color);
+}
+
+.contentBlock>ol>li {
+    margin-bottom: 15px;
+}
+
+.important {
+    font-size: larger;
+    width: auto;
+}
+
+ol.ol-ua {
+    list-style-type: upper-alpha;
+}
+
+.subText {
+	font-size: smaller;
+	color: var(--text-color);
+}
+
+.footnote {
+	border-top: 1px solid var(--text-color);
+	text-align: left;
+	margin-left: 1%;
+	margin-top: 2em;
+	width: 39%;
+}
